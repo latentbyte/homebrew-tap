@@ -2,7 +2,6 @@ class WebcamMods < Formula
   desc "Face tracking, background blur and replacement for a virtual camera"
   homepage "https://latentbyte.com/products/webcam-mods"
   url "https://github.com/hamidzr/webcam-mods/archive/refs/tags/v0.4.0.tar.gz"
-  version "0.4.0"
   sha256 "ddaec5848431435a687eaa6e4671d132e9579837d3ed3f06575b954296da9ab2"
   license "GPL-2.0-only"
 
