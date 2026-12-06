@@ -1,7 +1,6 @@
 class Lbcat < Formula
   desc "Let coding agents drive your signed-in browser through the LBcat extension"
   homepage "https://github.com/latentbyte/lbcat"
-  version "4.35.80"
   license "Apache-2.0"
 
   on_macos do
