@@ -5,6 +5,12 @@ class ComboSwitcher < Formula
   version "0.1.0"
   sha256 "78388cfb5a5eef5c040aca97aacca165ee29ff3f9e6a920967267b010b5e8888"
 
+  # the tap repo also tags other products (webcam-mods-v*); match only this one
+  livecheck do
+    url :stable
+    regex(/^combo-switcher[._-]v?(\d+(?:\.\d+)+)$/i)
+  end
+
   depends_on arch: :arm64
   depends_on :macos
 
