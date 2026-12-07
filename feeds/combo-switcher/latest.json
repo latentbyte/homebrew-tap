@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "app": "combo-switcher",
+  "version": "0.1.1",
+  "released_on": "2026-12-07",
+  "notes_url": "https://latentbyte.com/products/combo-switcher",
+  "assets": {
+    "darwin-arm64": {
+      "url": "https://github.com/latentbyte/homebrew-tap/releases/download/combo-switcher-v0.1.1/combo-switcher-0.1.1-darwin-arm64.tar.gz",
+      "sha256": "05a82389f7949c317d58e490405bbc79fb41a9210c882cf4a76dbbb9c0e7ddad"
+    }
+  }
+}
