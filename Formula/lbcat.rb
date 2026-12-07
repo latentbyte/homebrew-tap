@@ -1,30 +1,30 @@
 class Lbcat < Formula
   desc "Let coding agents drive your signed-in browser through the LBcat extension"
   homepage "https://github.com/latentbyte/lbcat"
-  version "4.35.80"
+  version "4.35.103"
   license "Apache-2.0"
 
   on_macos do
     depends_on "terminal-notifier"
 
     on_arm do
-      url "https://github.com/latentbyte/lbcat/releases/download/v4.35.80/lbcat-4.35.80-darwin-arm64.tar.gz"
-      sha256 "23a7a41a66f4a7ae480d4a104b019e571694e717fcc27fbccc4cf94d2c3c4062"
+      url "https://github.com/latentbyte/lbcat/releases/download/v4.35.103/lbcat-4.35.103-darwin-arm64.tar.gz"
+      sha256 "507f667a19a69559a403c654496e9ac6a96a4590f630efccd61f61ac5dff7fd7"
     end
     on_intel do
-      url "https://github.com/latentbyte/lbcat/releases/download/v4.35.80/lbcat-4.35.80-darwin-amd64.tar.gz"
-      sha256 "d228b1f9865104645bc2cecf3315d443eb6d3b7db9848770e4ecce21636d5d58"
+      url "https://github.com/latentbyte/lbcat/releases/download/v4.35.103/lbcat-4.35.103-darwin-amd64.tar.gz"
+      sha256 "249ae49c8cbb00b851b4f2600f157095b99ad938eeac30eeadb1b3ea1c2c3c96"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/latentbyte/lbcat/releases/download/v4.35.80/lbcat-4.35.80-linux-arm64.tar.gz"
-      sha256 "9a4a7642a6b72c234f075798c5a54c3fcd981695cff86e354cb4d0ad84475671"
+      url "https://github.com/latentbyte/lbcat/releases/download/v4.35.103/lbcat-4.35.103-linux-arm64.tar.gz"
+      sha256 "c26c50133d0d328594715106a2504ab80988eff8a0ba6582b3aa4f4293d76fc8"
     end
     on_intel do
-      url "https://github.com/latentbyte/lbcat/releases/download/v4.35.80/lbcat-4.35.80-linux-amd64.tar.gz"
-      sha256 "3ef1cde527ba1f9980817fada46e34da0fd38978827c3041131f32a0138d9289"
+      url "https://github.com/latentbyte/lbcat/releases/download/v4.35.103/lbcat-4.35.103-linux-amd64.tar.gz"
+      sha256 "d7469071b4bf36c35e1c7585bb1eb522cf0fc6bbf4717b697ecbea503cabd6c6"
     end
   end
 
