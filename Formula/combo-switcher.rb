@@ -1,9 +1,15 @@
 class ComboSwitcher < Formula
   desc "Keyboard launcher and switcher for macOS apps, windows, tabs and tmux"
   homepage "https://latentbyte.com/products/combo-switcher"
-  url "https://github.com/latentbyte/homebrew-tap/releases/download/combo-switcher-v0.1.0/combo-switcher-0.1.0-darwin-arm64.tar.gz"
-  version "0.1.0"
-  sha256 "78388cfb5a5eef5c040aca97aacca165ee29ff3f9e6a920967267b010b5e8888"
+  url "https://github.com/latentbyte/homebrew-tap/releases/download/combo-switcher-v0.1.1/combo-switcher-0.1.1-darwin-arm64.tar.gz"
+  version "0.1.1"
+  sha256 "05a82389f7949c317d58e490405bbc79fb41a9210c882cf4a76dbbb9c0e7ddad"
+
+  # the tap repo also tags other products (webcam-mods-v*); match only this one
+  livecheck do
+    url :stable
+    regex(/^combo-switcher[._-]v?(\d+(?:\.\d+)+)$/i)
+  end
 
   depends_on arch: :arm64
   depends_on :macos
@@ -29,12 +35,19 @@ class ComboSwitcher < Formula
       Start the daemon now and at login:
         brew services start combo-switcher
 
-      combo-switcher has no hotkey of its own. Bind one to:
-        #{opt_bin}/cs-cli toggle
-      with skhd, AeroSpace, Hammerspoon or a macOS Shortcut.
+      combo-switcher has no hotkey of its own. To bind one in
+      AeroSpace, skhd or Hammerspoon, run:
+        combo-switcher hotkey
+      It shows the change and asks before writing. With none of those,
+      it prints the macOS Shortcuts steps for #{opt_bin}/cs-cli toggle.
 
       Check your setup:
         combo-switcher doctor
+
+      Free for 14 days. Then buy at
+        https://latentbyte.com/products/combo-switcher
+      and run:
+        combo-switcher activate
     EOS
   end
 
