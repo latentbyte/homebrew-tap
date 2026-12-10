@@ -7,6 +7,12 @@ cask "webcam-mods-app" do
   desc "Menu bar app for Webcam Mods virtual camera effects"
   homepage "https://latentbyte.com/products/webcam-mods"
 
+  # the tap repo also tags other products (combo-switcher-v*); match only this one
+  livecheck do
+    url :url
+    regex(/^webcam-mods[._-]v?(\d+(?:\.\d+)+)$/i)
+  end
+
   depends_on arch: :arm64
   depends_on formula: "latentbyte/tap/webcam-mods"
   depends_on macos: :ventura
