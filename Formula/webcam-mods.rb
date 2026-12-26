@@ -1,13 +1,13 @@
 class WebcamMods < Formula
   desc "Face tracking, background blur and replacement for a virtual camera"
   homepage "https://latentbyte.com/products/webcam-mods"
-  url "https://github.com/hamidzr/webcam-mods/archive/refs/tags/v0.4.0.tar.gz"
-  sha256 "ddaec5848431435a687eaa6e4671d132e9579837d3ed3f06575b954296da9ab2"
+  url "https://github.com/hamidzr/webcam-mods/archive/refs/tags/v0.4.1.tar.gz"
+  sha256 "f2261c108e230d40f05cfaed61b54244c3aee0a63f0f4279507031069996bb04"
   license "GPL-2.0-only"
 
   depends_on "uv" => :build
   depends_on arch: :arm64
-  depends_on :macos
+  depends_on macos: :ventura
   depends_on "python@3.14"
 
   def install
@@ -33,11 +33,16 @@ class WebcamMods < Formula
 
       Try it without OBS:
         webcam_mods bg-blur --output preview
+
+      Check camera, OBS and model setup:
+        webcam_mods doctor
     EOS
   end
 
   test do
     assert_match "Usage", shell_output("#{bin}/webcam_mods --help")
+    # README setup points users at doctor, so a stale build without it must fail
+    assert_match "Usage", shell_output("#{bin}/webcam_mods doctor --help")
     system libexec/"bin/python", "-c", "import webcam_mods.control, cv2, mediapipe, pyvirtualcam"
   end
 end
