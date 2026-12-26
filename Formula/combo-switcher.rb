@@ -1,9 +1,9 @@
 class ComboSwitcher < Formula
   desc "Keyboard launcher and switcher for macOS apps, windows, tabs and tmux"
   homepage "https://latentbyte.com/products/combo-switcher"
-  url "https://github.com/latentbyte/homebrew-tap/releases/download/combo-switcher-v0.1.1/combo-switcher-0.1.1-darwin-arm64.tar.gz"
-  version "0.1.1"
-  sha256 "05a82389f7949c317d58e490405bbc79fb41a9210c882cf4a76dbbb9c0e7ddad"
+  url "https://github.com/latentbyte/homebrew-tap/releases/download/combo-switcher-v0.1.2/combo-switcher-0.1.2-darwin-arm64.tar.gz"
+  version "0.1.2"
+  sha256 "e9900e8f2ab9b44960a43a4b1bf1a694f9b898ebe92773245a94fe7f3e820ae8"
 
   # the tap repo also tags other products (webcam-mods-v*); match only this one
   livecheck do
@@ -12,7 +12,7 @@ class ComboSwitcher < Formula
   end
 
   depends_on arch: :arm64
-  depends_on :macos
+  depends_on macos: :ventura
 
   # bundles its own zmenu build
   conflicts_with "zmenu", because: "both install a zmenu binary"
