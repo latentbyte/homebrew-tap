@@ -10,6 +10,7 @@ set -eu
 
 feed="${CS_UPDATE_FEED_URL:-https://raw.githubusercontent.com/latentbyte/homebrew-tap/main/feeds/combo-switcher/latest.json}"
 sign_cert="6b10ed2b5964b8c9afdd02b832dffce799548641"
+macos_min="13.0"
 dir="${CS_INSTALL_DIR:-$HOME/.local/opt/combo-switcher}"
 bindir="${CS_BIN_DIR:-$HOME/.local/bin}"
 label="com.latentbyte.combo-switcher"
@@ -21,12 +22,35 @@ fail() {
 }
 
 [ "$(uname -s)" = "Darwin" ] && [ "$(uname -m)" = "arm64" ] || fail "only Apple silicon Macs are supported"
+macos="$(sw_vers -productVersion)"
+[ "${macos%%.*}" -ge "${macos_min%%.*}" ] ||
+    fail "combo-switcher needs macOS ${macos_min%.0} or later. This Mac has macOS $macos"
 case "$feed" in @*) fail "this script has no release feed; set CS_UPDATE_FEED_URL" ;; esac
 
 # Homebrew owns its own copy; two installs would fight over the daemon and the PATH
 for cellar in /opt/homebrew/Cellar /usr/local/Cellar; do
     if [ -d "$cellar/combo-switcher" ]; then
         fail "combo-switcher is installed with Homebrew. Update with: brew upgrade latentbyte/tap/combo-switcher"
+    fi
+done
+
+# a second LaunchAgent running the daemon crash-loops against the first one's socket
+agents="$HOME/Library/LaunchAgents"
+if [ -z "${CS_NO_SERVICE:-}" ] && [ -d "$agents" ]; then
+    for other in "$agents"/*.plist; do
+        [ -f "$other" ] || continue
+        [ "$(basename "$other" .plist)" = "$label" ] && continue
+        if grep -q 'combo-switcher' "$other" && grep -q -e '--daemon' "$other"; then
+            fail "another combo-switcher daemon is set to start at login: $other. Remove it first: launchctl bootout gui/$(id -u) $other && rm $other"
+        fi
+    done
+fi
+# the links below replace whatever sits at these paths; stop for real files, eg a source build
+for b in $bins; do
+    if [ -e "$bindir/$b" ] || [ -L "$bindir/$b" ]; then
+        if [ ! -L "$bindir/$b" ] || [ "$(readlink "$bindir/$b")" != "$dir/$b" ]; then
+            fail "$bindir/$b is not this install's link (a source build?). Move or remove it, then rerun"
+        fi
     fi
 done
 
