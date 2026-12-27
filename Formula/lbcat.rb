@@ -7,23 +7,23 @@ class Lbcat < Formula
     depends_on "terminal-notifier"
 
     on_arm do
-      url "https://github.com/latentbyte/lbcat/releases/download/v4.35.103/lbcat-4.35.103-darwin-arm64.tar.gz"
-      sha256 "507f667a19a69559a403c654496e9ac6a96a4590f630efccd61f61ac5dff7fd7"
+      url "https://github.com/latentbyte/lbcat/releases/download/v4.35.144/lbcat-4.35.144-darwin-arm64.tar.gz"
+      sha256 "b6892dbcb464b74fafd2b3a0c95e7c889f51991c06b1ef76d0297ff671b75fc9"
     end
     on_intel do
-      url "https://github.com/latentbyte/lbcat/releases/download/v4.35.103/lbcat-4.35.103-darwin-amd64.tar.gz"
-      sha256 "249ae49c8cbb00b851b4f2600f157095b99ad938eeac30eeadb1b3ea1c2c3c96"
+      url "https://github.com/latentbyte/lbcat/releases/download/v4.35.144/lbcat-4.35.144-darwin-amd64.tar.gz"
+      sha256 "e0c9bac736023080480530e5fe2f38e3b77c5dd96472abbb8eb5a058066600d2"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/latentbyte/lbcat/releases/download/v4.35.103/lbcat-4.35.103-linux-arm64.tar.gz"
-      sha256 "c26c50133d0d328594715106a2504ab80988eff8a0ba6582b3aa4f4293d76fc8"
+      url "https://github.com/latentbyte/lbcat/releases/download/v4.35.144/lbcat-4.35.144-linux-arm64.tar.gz"
+      sha256 "efa6bb5140cc98647e60f4e1d39dd6facb93b5c1e1263515174052d75c0f9103"
     end
     on_intel do
-      url "https://github.com/latentbyte/lbcat/releases/download/v4.35.103/lbcat-4.35.103-linux-amd64.tar.gz"
-      sha256 "d7469071b4bf36c35e1c7585bb1eb522cf0fc6bbf4717b697ecbea503cabd6c6"
+      url "https://github.com/latentbyte/lbcat/releases/download/v4.35.144/lbcat-4.35.144-linux-amd64.tar.gz"
+      sha256 "367a3373572d69b641ad4697587ac24b673b97fe29652871a8ab51e49db1870e"
     end
   end
 
@@ -49,7 +49,11 @@ class Lbcat < Formula
       s += <<~EOS
 
         browser-control install registers the native host for the Chromium and Firefox
-        browsers it finds. Desktop notifications are macOS only for now.
+        browsers it finds. Desktop notifications need notify-send (on Debian or Ubuntu,
+        the libnotify-bin package).
+
+        Upgraded and the browser no longer connects? Run this once, it repairs the old path:
+          #{HOMEBREW_PREFIX}/bin/browser-control doctor
       EOS
     end
     s
