@@ -112,6 +112,8 @@ fi
 cat <<DONE
 installed combo-switcher $version in $dir
 
+Open the menu:
+  $bindir/cs-cli toggle
 combo-switcher has no hotkey of its own. Bind one in AeroSpace, skhd,
 Hammerspoon or macOS Shortcuts with:
   $bindir/combo-switcher hotkey

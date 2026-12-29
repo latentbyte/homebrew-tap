@@ -1,9 +1,9 @@
 class ComboSwitcher < Formula
   desc "Keyboard launcher and switcher for macOS apps, windows, tabs and tmux"
   homepage "https://latentbyte.com/products/combo-switcher"
-  url "https://github.com/latentbyte/homebrew-tap/releases/download/combo-switcher-v0.1.2/combo-switcher-0.1.2-darwin-arm64.tar.gz"
-  version "0.1.2"
-  sha256 "e9900e8f2ab9b44960a43a4b1bf1a694f9b898ebe92773245a94fe7f3e820ae8"
+  url "https://github.com/latentbyte/homebrew-tap/releases/download/combo-switcher-v0.1.3/combo-switcher-0.1.3-darwin-arm64.tar.gz"
+  version "0.1.3"
+  sha256 "529279d1401da7f973f94d29d0fd5afe25727e71fbd7e7c8a83e0b91e00d664e"
 
   # the tap repo also tags other products (webcam-mods-v*); match only this one
   livecheck do
@@ -34,6 +34,8 @@ class ComboSwitcher < Formula
     <<~EOS
       Start the daemon now and at login:
         brew services start combo-switcher
+      Then open the menu:
+        cs-cli toggle
 
       combo-switcher has no hotkey of its own. To bind one in
       AeroSpace, skhd or Hammerspoon, run:
@@ -45,7 +47,7 @@ class ComboSwitcher < Formula
         combo-switcher doctor
 
       Free for 14 days. Then buy at
-        https://latentbyte.com/products/combo-switcher
+        https://latentbyte.com/products/combo-switcher#pricing
       and run:
         combo-switcher activate
     EOS
