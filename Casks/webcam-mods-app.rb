@@ -1,6 +1,6 @@
 cask "webcam-mods-app" do
-  version "0.4.1"
-  sha256 "020df09638e1062090739292b47477a0a04196e35fee5b28721a2470b3099487"
+  version "0.4.2"
+  sha256 "92e289f329e1cc6b40bfda69e996627fc7e74dfaa4031d9d166a6924843fcaef"
 
   url "https://github.com/latentbyte/homebrew-tap/releases/download/webcam-mods-v#{version}/webcam-mods-app-#{version}.zip"
   name "Webcam Mods"
