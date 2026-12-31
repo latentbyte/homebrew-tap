@@ -1,9 +1,9 @@
 class ComboSwitcher < Formula
   desc "Keyboard launcher and switcher for macOS apps, windows, tabs and tmux"
   homepage "https://latentbyte.com/products/combo-switcher"
-  url "https://github.com/latentbyte/homebrew-tap/releases/download/combo-switcher-v0.1.3/combo-switcher-0.1.3-darwin-arm64.tar.gz"
-  version "0.1.3"
-  sha256 "529279d1401da7f973f94d29d0fd5afe25727e71fbd7e7c8a83e0b91e00d664e"
+  url "https://github.com/latentbyte/homebrew-tap/releases/download/combo-switcher-v0.1.4/combo-switcher-0.1.4-darwin-arm64.tar.gz"
+  version "0.1.4"
+  sha256 "32f731d7ea2777b35c55d346f278c499f14feac3c5249dc61dda3bc0ed31d587"
 
   # the tap repo also tags other products (webcam-mods-v*); match only this one
   livecheck do
