@@ -1,8 +1,8 @@
 class WebcamMods < Formula
   desc "Face tracking, background blur and replacement for a virtual camera"
   homepage "https://latentbyte.com/products/webcam-mods"
-  url "https://github.com/hamidzr/webcam-mods/archive/refs/tags/v0.4.2.tar.gz"
-  sha256 "a0c2996315a626c635ba45a998761ae477111bf70fe5c7e7aea9334491365aa9"
+  url "https://github.com/hamidzr/webcam-mods/archive/refs/tags/v0.4.3.tar.gz"
+  sha256 "3fc5c676e9d6c077cd128e54bcaea7834fcdbfe2cd3bb679760a7b4344f882b1"
   license "GPL-2.0-only"
 
   depends_on "uv" => :build
