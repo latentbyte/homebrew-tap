@@ -3,13 +3,13 @@ class Zmenu < Formula
   homepage "https://latentbyte.com/products/zmenu"
   # brew style rejects url inside on_arm/on_intel, so pick the tarball here
   if Hardware::CPU.arm?
-    url "https://github.com/latentbyte/homebrew-tap/releases/download/zmenu-v0.1.1/zmenu-0.1.1-darwin-arm64.tar.gz"
-    sha256 "91222f858266ce38ba872981c2371aa10f75f27393d5a5cad0192d77b4294909"
+    url "https://github.com/latentbyte/homebrew-tap/releases/download/zmenu-v0.1.2/zmenu-0.1.2-darwin-arm64.tar.gz"
+    sha256 "d00ea866de20700b6f48db18c0117157428bd807e38f8fcab1cf5007e2e80931"
   else
-    url "https://github.com/latentbyte/homebrew-tap/releases/download/zmenu-v0.1.1/zmenu-0.1.1-darwin-amd64.tar.gz"
-    sha256 "6733fb6b0fd9122ac1768300d92cc4f2244f97278cadf0cecd973b6bc4a33a73"
+    url "https://github.com/latentbyte/homebrew-tap/releases/download/zmenu-v0.1.2/zmenu-0.1.2-darwin-amd64.tar.gz"
+    sha256 "ba5077de545f291ea20258b9a998f06f044698d84a2b6392d984ff2b9c4e501b"
   end
-  version "0.1.1"
+  version "0.1.2"
   license "MIT"
 
   depends_on macos: :ventura
